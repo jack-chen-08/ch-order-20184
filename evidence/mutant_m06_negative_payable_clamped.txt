@@ -1,0 +1,69 @@
+test_V01_health (oracle_cases.ContractCases.test_V01_health) ... ok
+test_V02_leader_list_shape_and_counts (oracle_cases.ContractCases.test_V02_leader_list_shape_and_counts) ... ok
+test_V03_leader_list_pagination (oracle_cases.ContractCases.test_V03_leader_list_pagination) ... ok
+test_V04_date_error_variants (oracle_cases.ContractCases.test_V04_date_error_variants) ... ok
+test_V05_pagination_error_variants (oracle_cases.ContractCases.test_V05_pagination_error_variants) ... ok
+test_V06_validation_order_contract (oracle_cases.ContractCases.test_V06_validation_order_contract) ... ok
+test_V07_commission_list_shape_defaults (oracle_cases.ContractCases.test_V07_commission_list_shape_defaults) ... ok
+test_V08_commission_rows_numbers (oracle_cases.ContractCases.test_V08_commission_rows_numbers) ... FAIL
+test_V09_empty_range_keeps_rows_with_zeros (oracle_cases.ContractCases.test_V09_empty_range_keeps_rows_with_zeros) ... ok
+test_V10_leader_code_filter_and_404 (oracle_cases.ContractCases.test_V10_leader_code_filter_and_404) ... ok
+test_V11_commission_pagination (oracle_cases.ContractCases.test_V11_commission_pagination) ... ok
+test_V12_payable_cumulative_and_negative_not_clamped (oracle_cases.ContractCases.test_V12_payable_cumulative_and_negative_not_clamped) ... FAIL
+test_V13_detail_404_and_validation_order (oracle_cases.ContractCases.test_V13_detail_404_and_validation_order) ... ok
+test_V14_detail_rows_l001 (oracle_cases.ContractCases.test_V14_detail_rows_l001) ... ok
+test_V15_detail_same_day_adjust_net (oracle_cases.ContractCases.test_V15_detail_same_day_adjust_net) ... ok
+test_V16_summary_numbers_and_top3 (oracle_cases.ContractCases.test_V16_summary_numbers_and_top3) ... FAIL
+test_V17_summary_empty_range_and_date_errors (oracle_cases.ContractCases.test_V17_summary_empty_range_and_date_errors) ... ok
+test_V18_post_adjustment_happy_path (oracle_cases.ContractCases.test_V18_post_adjustment_happy_path) ... ok
+test_V19_post_adjustment_sequence_same_day (oracle_cases.ContractCases.test_V19_post_adjustment_sequence_same_day) ... ok
+test_V20_post_invalid_body_variants (oracle_cases.ContractCases.test_V20_post_invalid_body_variants) ... ok
+test_V21_post_leader_date_future_and_order (oracle_cases.ContractCases.test_V21_post_leader_date_future_and_order) ... ok
+test_V22_write_then_same_params_reflects_new_data (oracle_cases.ContractCases.test_V22_write_then_same_params_reflects_new_data) ... ok
+test_V23_contract_files_untouched (oracle_cases.ContractCases.test_V23_contract_files_untouched) ... ok
+test_P01_commission_list_query_count_and_latency (oracle_cases.PerfCases.test_P01_commission_list_query_count_and_latency) ... ok
+test_P02_commission_query_count_independent_of_page_size (oracle_cases.PerfCases.test_P02_commission_query_count_independent_of_page_size) ... ok
+test_P03_detail_query_count (oracle_cases.PerfCases.test_P03_detail_query_count) ... ok
+test_P04_summary_query_count (oracle_cases.PerfCases.test_P04_summary_query_count) ... ok
+test_P05_leader_list_query_count (oracle_cases.PerfCases.test_P05_leader_list_query_count) ... ok
+test_P06_commission_deep_page (oracle_cases.PerfCases.test_P06_commission_deep_page) ... ok
+test_P07_aggregation_pushed_down_under_scale (oracle_cases.PerfCases.test_P07_aggregation_pushed_down_under_scale)
+P07：数据量放大 4 倍后重测 —— 只有「聚合在数据库侧完成」的实现才过得去。 ... ok
+
+======================================================================
+FAIL: test_V08_commission_rows_numbers (oracle_cases.ContractCases.test_V08_commission_rows_numbers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/X/Desktop/clawhunt/中标交付_20261228/20184/verifier/oracle_cases.py", line 287, in test_V08_commission_rows_numbers
+    self.assertEqual(b["rows"], exp_rows)
+AssertionError: Lists differ: [{'le[966 chars]ble_cents': 0, 'pickup_count': 1, 'active_pickup_count': 0}] != [{'le[966 chars]ble_cents': -665, 'pickup_count': 1, 'active_pickup_count': 0}]
+
+First differing element 3:
+{'lea[185 chars]able_cents': 0, 'pickup_count': 1, 'active_pickup_count': 0}
+{'lea[185 chars]able_cents': -665, 'pickup_count': 1, 'active_pickup_count': 0}
+
+Diff is 1297 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_V12_payable_cumulative_and_negative_not_clamped (oracle_cases.ContractCases.test_V12_payable_cumulative_and_negative_not_clamped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/X/Desktop/clawhunt/中标交付_20261228/20184/verifier/oracle_cases.py", line 331, in test_V12_payable_cumulative_and_negative_not_clamped
+    self.assertEqual(b["rows"][3]["payable_cents"], -665)
+AssertionError: 0 != -665
+
+======================================================================
+FAIL: test_V16_summary_numbers_and_top3 (oracle_cases.ContractCases.test_V16_summary_numbers_and_top3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/X/Desktop/clawhunt/中标交付_20261228/20184/verifier/oracle_cases.py", line 382, in test_V16_summary_numbers_and_top3
+    self.assertEqual(b[k], v, f"summary.{k} 不符")
+AssertionError: 31286 != 30621 : summary.payable_total_cents 不符
+
+----------------------------------------------------------------------
+Ran 30 tests in 3.261s
+
+FAILED (failures=3)
+SUMMARY mutant=m06_negative_payable_clamped.py (base=03_reference, overlay=gbcomm/views.py) total=30 passed=27 failed=3
+FAILED_CASES V08,V12,V16
+RESULT: FAIL 27/30

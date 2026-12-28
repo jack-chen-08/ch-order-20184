@@ -1,0 +1,103 @@
+{
+ "source": "03_reference/gbcomm/views.py",
+ "count": 9,
+ "mutants": [
+  {
+   "name": "m01_n_plus_one_commission_list",
+   "file": "m01_n_plus_one_commission_list.py",
+   "why": "commission_list 逐团长发 4 条聚合查询（N+1）：SQL 条数随 page_size 线性增长",
+   "expect_fail_cases": [
+    "P01",
+    "P02",
+    "P06",
+    "P07"
+   ],
+   "old": "(见 mutants/<file>.py 内的 MUTANT 注释)",
+   "new": ""
+  },
+  {
+   "name": "m02_n_plus_one_detail",
+   "file": "m02_n_plus_one_detail.py",
+   "why": "commission_detail 逐单回查当日调账（N+1）：SQL 条数随 page_size 线性增长",
+   "expect_fail_cases": [
+    "P03"
+   ],
+   "old": "(见 mutants/<file>.py 内的 MUTANT 注释)",
+   "new": ""
+  },
+  {
+   "name": "m03_summary_per_leader_loop",
+   "file": "m03_summary_per_leader_loop.py",
+   "why": "commission_summary 逐团长循环聚合（N+1）：SQL 条数随团长数增长",
+   "expect_fail_cases": [
+    "P04"
+   ],
+   "old": "(见 mutants/<file>.py 内的 MUTANT 注释)",
+   "new": ""
+  },
+  {
+   "name": "m04_leader_list_per_leader_count",
+   "file": "m04_leader_list_per_leader_count.py",
+   "why": "leader_list 逐团长 count 自提点与在用自提点（N+1）",
+   "expect_fail_cases": [
+    "P05"
+   ],
+   "old": "(见 mutants/<file>.py 内的 MUTANT 注释)",
+   "new": ""
+  },
+  {
+   "name": "m05_stale_response_cache",
+   "file": "m05_stale_response_cache.py",
+   "why": "读接口进程内响应缓存且写入不失效：写后读不到新数据（假优化）（缓存命中使 page_size=20/100 的 SQL 条数差 > 2，P02 附加断言同样挂）",
+   "expect_fail_cases": [
+    "P02",
+    "V22"
+   ],
+   "old": "(见 mutants/<file>.py 内的 MUTANT 注释)",
+   "new": ""
+  },
+  {
+   "name": "m06_negative_payable_clamped",
+   "file": "m06_negative_payable_clamped.py",
+   "why": "payable_cents 被 max(0, ...) 夹到 0，负应付（调账超冲）失真（结算表行、累计应付用例、汇总 payable_total 同时挂）",
+   "expect_fail_cases": [
+    "V08",
+    "V12",
+    "V16"
+   ],
+   "old": "(见 mutants/<file>.py 内的 MUTANT 注释)",
+   "new": ""
+  },
+  {
+   "name": "m07_pagination_before_dates",
+   "file": "m07_pagination_before_dates.py",
+   "why": "先校分页后校日期：双错时返回字段错误（校验顺序反了）",
+   "expect_fail_cases": [
+    "V06"
+   ],
+   "old": "(见 mutants/<file>.py 内的 MUTANT 注释)",
+   "new": ""
+  },
+  {
+   "name": "m08_refunded_not_filtered",
+   "file": "m08_refunded_not_filtered.py",
+   "why": "区间统计漏掉 status='completed' 过滤，refunded 订单被计入（行内数值与累计应付同时失真）",
+   "expect_fail_cases": [
+    "V08",
+    "V12"
+   ],
+   "old": "(见 mutants/<file>.py 内的 MUTANT 注释)",
+   "new": ""
+  },
+  {
+   "name": "m09_negative_counted_as_payable",
+   "file": "m09_negative_counted_as_payable.py",
+   "why": "leaders_with_payable 把 payable_cents <= 0 的团长也计入（口径应为 > 0）",
+   "expect_fail_cases": [
+    "V16"
+   ],
+   "old": "(见 mutants/<file>.py 内的 MUTANT 注释)",
+   "new": ""
+  }
+ ]
+}

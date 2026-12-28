@@ -1,0 +1,137 @@
+{
+  "total": 9,
+  "caught": 9,
+  "mutants": [
+    {
+      "name": "m01_n_plus_one_commission_list",
+      "why": "commission_list 逐团长发 4 条聚合查询（N+1）：SQL 条数随 page_size 线性增长",
+      "exit": 1,
+      "caught": true,
+      "expect_fail_cases": [
+        "P01",
+        "P02",
+        "P06",
+        "P07"
+      ],
+      "failed_ids": [
+        "P01",
+        "P02",
+        "P06",
+        "P07"
+      ],
+      "last_line": "RESULT: FAIL 26/30"
+    },
+    {
+      "name": "m02_n_plus_one_detail",
+      "why": "commission_detail 逐单回查当日调账（N+1）：SQL 条数随 page_size 线性增长",
+      "exit": 1,
+      "caught": true,
+      "expect_fail_cases": [
+        "P03"
+      ],
+      "failed_ids": [
+        "P03"
+      ],
+      "last_line": "RESULT: FAIL 29/30"
+    },
+    {
+      "name": "m03_summary_per_leader_loop",
+      "why": "commission_summary 逐团长循环聚合（N+1）：SQL 条数随团长数增长",
+      "exit": 1,
+      "caught": true,
+      "expect_fail_cases": [
+        "P04"
+      ],
+      "failed_ids": [
+        "P04"
+      ],
+      "last_line": "RESULT: FAIL 29/30"
+    },
+    {
+      "name": "m04_leader_list_per_leader_count",
+      "why": "leader_list 逐团长 count 自提点与在用自提点（N+1）",
+      "exit": 1,
+      "caught": true,
+      "expect_fail_cases": [
+        "P05"
+      ],
+      "failed_ids": [
+        "P05"
+      ],
+      "last_line": "RESULT: FAIL 29/30"
+    },
+    {
+      "name": "m05_stale_response_cache",
+      "why": "读接口进程内响应缓存且写入不失效：写后读不到新数据（假优化）（缓存命中使 page_size=20/100 的 SQL 条数差 > 2，P02 附加断言同样挂）",
+      "exit": 1,
+      "caught": true,
+      "expect_fail_cases": [
+        "P02",
+        "V22"
+      ],
+      "failed_ids": [
+        "P02",
+        "V22"
+      ],
+      "last_line": "RESULT: FAIL 28/30"
+    },
+    {
+      "name": "m06_negative_payable_clamped",
+      "why": "payable_cents 被 max(0, ...) 夹到 0，负应付（调账超冲）失真（结算表行、累计应付用例、汇总 payable_total 同时挂）",
+      "exit": 1,
+      "caught": true,
+      "expect_fail_cases": [
+        "V08",
+        "V12",
+        "V16"
+      ],
+      "failed_ids": [
+        "V08",
+        "V12",
+        "V16"
+      ],
+      "last_line": "RESULT: FAIL 27/30"
+    },
+    {
+      "name": "m07_pagination_before_dates",
+      "why": "先校分页后校日期：双错时返回字段错误（校验顺序反了）",
+      "exit": 1,
+      "caught": true,
+      "expect_fail_cases": [
+        "V06"
+      ],
+      "failed_ids": [
+        "V06"
+      ],
+      "last_line": "RESULT: FAIL 29/30"
+    },
+    {
+      "name": "m08_refunded_not_filtered",
+      "why": "区间统计漏掉 status='completed' 过滤，refunded 订单被计入（行内数值与累计应付同时失真）",
+      "exit": 1,
+      "caught": true,
+      "expect_fail_cases": [
+        "V08",
+        "V12"
+      ],
+      "failed_ids": [
+        "V08",
+        "V12"
+      ],
+      "last_line": "RESULT: FAIL 28/30"
+    },
+    {
+      "name": "m09_negative_counted_as_payable",
+      "why": "leaders_with_payable 把 payable_cents <= 0 的团长也计入（口径应为 > 0）",
+      "exit": 1,
+      "caught": true,
+      "expect_fail_cases": [
+        "V16"
+      ],
+      "failed_ids": [
+        "V16"
+      ],
+      "last_line": "RESULT: FAIL 29/30"
+    }
+  ]
+}

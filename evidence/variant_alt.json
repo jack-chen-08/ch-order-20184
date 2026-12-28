@@ -1,0 +1,9 @@
+{
+  "label": "variant=alt (base=03_reference, overlay=gbcomm/views.py)",
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "failed_ids": [],
+  "verdict": "PASS",
+  "timing_seconds": 0
+}

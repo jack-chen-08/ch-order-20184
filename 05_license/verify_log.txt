@@ -1,0 +1,30 @@
+# verify_log · 复核命令逐条记录（20184）
+
+环境：WSL2 / Python 3.12 / Django 6.1.4 / psycopg 3.3.9 / PostgreSQL 16
+数据库：docker 容器 pg20184，127.0.0.1:55435，库 gbcomm（口令取自包根 .env.example）
+执行时间：2026-12-28
+格式：每条 = 命令 / 退出码 / 末行结论串
+
+$ python3 04_rubric/render_rubric.py --check
+exit=0
+RUBRIC: OK
+
+$ python3 verifier/run_verify.py --target 03_reference --quiet
+exit=0
+RESULT: PASS 30/30
+
+$ python3 verifier/run_verify.py --target starter --quiet
+exit=1
+RESULT: FAIL 23/30
+
+$ python3 verifier/run_verify.py --variant alt --quiet
+exit=0
+RESULT: PASS 30/30
+
+$ python3 verifier/package_gate.py
+exit=0
+PACKAGE-SELFCHECK 18/18 PASS
+
+$ sha256sum -c SHA256SUMS.txt
+exit=0
+SHA256SUMS: 全部 OK（逐文件 OK，无 FAILED）

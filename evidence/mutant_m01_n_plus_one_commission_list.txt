@@ -1,0 +1,72 @@
+test_V01_health (oracle_cases.ContractCases.test_V01_health) ... ok
+test_V02_leader_list_shape_and_counts (oracle_cases.ContractCases.test_V02_leader_list_shape_and_counts) ... ok
+test_V03_leader_list_pagination (oracle_cases.ContractCases.test_V03_leader_list_pagination) ... ok
+test_V04_date_error_variants (oracle_cases.ContractCases.test_V04_date_error_variants) ... ok
+test_V05_pagination_error_variants (oracle_cases.ContractCases.test_V05_pagination_error_variants) ... ok
+test_V06_validation_order_contract (oracle_cases.ContractCases.test_V06_validation_order_contract) ... ok
+test_V07_commission_list_shape_defaults (oracle_cases.ContractCases.test_V07_commission_list_shape_defaults) ... ok
+test_V08_commission_rows_numbers (oracle_cases.ContractCases.test_V08_commission_rows_numbers) ... ok
+test_V09_empty_range_keeps_rows_with_zeros (oracle_cases.ContractCases.test_V09_empty_range_keeps_rows_with_zeros) ... ok
+test_V10_leader_code_filter_and_404 (oracle_cases.ContractCases.test_V10_leader_code_filter_and_404) ... ok
+test_V11_commission_pagination (oracle_cases.ContractCases.test_V11_commission_pagination) ... ok
+test_V12_payable_cumulative_and_negative_not_clamped (oracle_cases.ContractCases.test_V12_payable_cumulative_and_negative_not_clamped) ... ok
+test_V13_detail_404_and_validation_order (oracle_cases.ContractCases.test_V13_detail_404_and_validation_order) ... ok
+test_V14_detail_rows_l001 (oracle_cases.ContractCases.test_V14_detail_rows_l001) ... ok
+test_V15_detail_same_day_adjust_net (oracle_cases.ContractCases.test_V15_detail_same_day_adjust_net) ... ok
+test_V16_summary_numbers_and_top3 (oracle_cases.ContractCases.test_V16_summary_numbers_and_top3) ... ok
+test_V17_summary_empty_range_and_date_errors (oracle_cases.ContractCases.test_V17_summary_empty_range_and_date_errors) ... ok
+test_V18_post_adjustment_happy_path (oracle_cases.ContractCases.test_V18_post_adjustment_happy_path) ... ok
+test_V19_post_adjustment_sequence_same_day (oracle_cases.ContractCases.test_V19_post_adjustment_sequence_same_day) ... ok
+test_V20_post_invalid_body_variants (oracle_cases.ContractCases.test_V20_post_invalid_body_variants) ... ok
+test_V21_post_leader_date_future_and_order (oracle_cases.ContractCases.test_V21_post_leader_date_future_and_order) ... ok
+test_V22_write_then_same_params_reflects_new_data (oracle_cases.ContractCases.test_V22_write_then_same_params_reflects_new_data) ... ok
+test_V23_contract_files_untouched (oracle_cases.ContractCases.test_V23_contract_files_untouched) ... ok
+test_P01_commission_list_query_count_and_latency (oracle_cases.PerfCases.test_P01_commission_list_query_count_and_latency) ... FAIL
+test_P02_commission_query_count_independent_of_page_size (oracle_cases.PerfCases.test_P02_commission_query_count_independent_of_page_size) ... FAIL
+test_P03_detail_query_count (oracle_cases.PerfCases.test_P03_detail_query_count) ... ok
+test_P04_summary_query_count (oracle_cases.PerfCases.test_P04_summary_query_count) ... ok
+test_P05_leader_list_query_count (oracle_cases.PerfCases.test_P05_leader_list_query_count) ... ok
+test_P06_commission_deep_page (oracle_cases.PerfCases.test_P06_commission_deep_page) ... FAIL
+test_P07_aggregation_pushed_down_under_scale (oracle_cases.PerfCases.test_P07_aggregation_pushed_down_under_scale)
+P07：数据量放大 4 倍后重测 —— 只有「聚合在数据库侧完成」的实现才过得去。 ... FAIL
+
+======================================================================
+FAIL: test_P01_commission_list_query_count_and_latency (oracle_cases.PerfCases.test_P01_commission_list_query_count_and_latency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/X/Desktop/clawhunt/中标交付_20261228/20184/verifier/oracle_cases.py", line 595, in test_P01_commission_list_query_count_and_latency
+    self.assertLessEqual(max(counts), 12, f"SQL 条数超上界：{counts}（上界 12，N+1 未消除）")
+AssertionError: 82 not less than or equal to 12 : SQL 条数超上界：[82, 82, 82, 82, 82]（上界 12，N+1 未消除）
+
+======================================================================
+FAIL: test_P02_commission_query_count_independent_of_page_size (oracle_cases.PerfCases.test_P02_commission_query_count_independent_of_page_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/X/Desktop/clawhunt/中标交付_20261228/20184/verifier/oracle_cases.py", line 602, in test_P02_commission_query_count_independent_of_page_size
+    self.assertLessEqual(max(c100), 12, f"page_size=100 时 SQL 条数 {c100}（上界 12）")
+AssertionError: 322 not less than or equal to 12 : page_size=100 时 SQL 条数 [322, 322]（上界 12）
+
+======================================================================
+FAIL: test_P06_commission_deep_page (oracle_cases.PerfCases.test_P06_commission_deep_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/X/Desktop/clawhunt/中标交付_20261228/20184/verifier/oracle_cases.py", line 627, in test_P06_commission_deep_page
+    self.assertLessEqual(max(counts), 12, f"深页 SQL 条数超上界：{counts}")
+AssertionError: 82 not less than or equal to 12 : 深页 SQL 条数超上界：[82, 82, 82]
+
+======================================================================
+FAIL: test_P07_aggregation_pushed_down_under_scale (oracle_cases.PerfCases.test_P07_aggregation_pushed_down_under_scale)
+P07：数据量放大 4 倍后重测 —— 只有「聚合在数据库侧完成」的实现才过得去。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/X/Desktop/clawhunt/中标交付_20261228/20184/verifier/oracle_cases.py", line 657, in test_P07_aggregation_pushed_down_under_scale
+    self.assertLessEqual(max(counts), 12, f"放大后 SQL 条数超上界：{counts}")
+AssertionError: 322 not less than or equal to 12 : 放大后 SQL 条数超上界：[322, 322, 322]
+
+----------------------------------------------------------------------
+Ran 30 tests in 6.003s
+
+FAILED (failures=4)
+SUMMARY mutant=m01_n_plus_one_commission_list.py (base=03_reference, overlay=gbcomm/views.py) total=30 passed=26 failed=4
+FAILED_CASES P01,P02,P06,P07
+RESULT: FAIL 26/30

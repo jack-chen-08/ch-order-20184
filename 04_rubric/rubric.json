@@ -1,0 +1,275 @@
+{
+ "task_id": "20184",
+ "title": "社区团购团长佣金结算接口「性能优化」（Django + Postgres 16）",
+ "total_points": 100,
+ "dimensions": [
+  {
+   "id": "contract",
+   "name": "功能契约用例",
+   "points": 69,
+   "rule": "V01–V23 共 23 条 × 3 分，逐条判定，无部分分"
+  },
+  {
+   "id": "perf",
+   "name": "性能用例",
+   "points": 21,
+   "rule": "P01–P07 共 7 条 × 3 分：单次请求 SQL 条数上界、SQL 条数与 page_size 无关、聚合下推（中位耗时兜底）。初始 7 条全挂，是本题主战场"
+  },
+  {
+   "id": "regression",
+   "name": "冒烟回归",
+   "points": 5,
+   "rule": "既有 gbcomm/tests_smoke.py 五条全过（初始即全绿，防性能优化改坏既有行为）"
+  },
+  {
+   "id": "changes_doc",
+   "name": "变更说明",
+   "points": 5,
+   "rule": "CHANGES.md 写明改了哪些函数、为什么、效果（SQL 条数前后对比），与代码一致（≥3 条定位到函数）；starter 的 CHANGES.md 是占位文件，不计分"
+  }
+ ],
+ "groups": {
+  "G1": "健康检查与团长列表（信封、排序、计数、分页）",
+  "G2": "日期/分页参数校验与错误码、校验顺序",
+  "G3": "佣金结算表（形状、数值、空区间、筛选、分页、累计应付）",
+  "G4": "团长明细（404 优先、行集、当日调账）",
+  "G5": "汇总（8 数值 + leaders_with_payable + top_payable）",
+  "G6": "调账写入（201、日序、非法体、未来日期、写后读）",
+  "G7": "契约与冒烟文件未被改",
+  "G8": "性能：SQL 条数上界 + page_size 无关 + 深页 + 放大"
+ },
+ "bands": [
+  {
+   "min": 90,
+   "label": "优秀"
+  },
+  {
+   "min": 75,
+   "label": "良好"
+  },
+  {
+   "min": 60,
+   "label": "及格"
+  },
+  {
+   "min": 0,
+   "label": "不合格"
+  }
+ ],
+ "reference_score": 100,
+ "starter_score": 74,
+ "empty_score": 0,
+ "starter_breakdown": "功能契约 23×3=69 + 性能 0 + 冒烟回归 5 + 变更说明 0（starter 的 CHANGES.md 为占位）= 74",
+ "cases": [
+  {
+   "id": "V01",
+   "method": "test_V01_health",
+   "group": "G1",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V02",
+   "method": "test_V02_leader_list_shape_and_counts",
+   "group": "G1",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V03",
+   "method": "test_V03_leader_list_pagination",
+   "group": "G1",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V04",
+   "method": "test_V04_date_error_variants",
+   "group": "G2",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V05",
+   "method": "test_V05_pagination_error_variants",
+   "group": "G2",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V06",
+   "method": "test_V06_validation_order_contract",
+   "group": "G2",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V07",
+   "method": "test_V07_commission_list_shape_defaults",
+   "group": "G3",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V08",
+   "method": "test_V08_commission_rows_numbers",
+   "group": "G3",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V09",
+   "method": "test_V09_empty_range_keeps_rows_with_zeros",
+   "group": "G3",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V10",
+   "method": "test_V10_leader_code_filter_and_404",
+   "group": "G3",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V11",
+   "method": "test_V11_commission_pagination",
+   "group": "G3",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V12",
+   "method": "test_V12_payable_cumulative_and_negative_not_clamped",
+   "group": "G3",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V13",
+   "method": "test_V13_detail_404_and_validation_order",
+   "group": "G4",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V14",
+   "method": "test_V14_detail_rows_l001",
+   "group": "G4",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V15",
+   "method": "test_V15_detail_same_day_adjust_net",
+   "group": "G4",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V16",
+   "method": "test_V16_summary_numbers_and_top3",
+   "group": "G5",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V17",
+   "method": "test_V17_summary_empty_range_and_date_errors",
+   "group": "G5",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V18",
+   "method": "test_V18_post_adjustment_happy_path",
+   "group": "G6",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V19",
+   "method": "test_V19_post_adjustment_sequence_same_day",
+   "group": "G6",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V20",
+   "method": "test_V20_post_invalid_body_variants",
+   "group": "G6",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V21",
+   "method": "test_V21_post_leader_date_future_and_order",
+   "group": "G6",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V22",
+   "method": "test_V22_write_then_same_params_reflects_new_data",
+   "group": "G6",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "V23",
+   "method": "test_V23_contract_files_untouched",
+   "group": "G7",
+   "points": 3,
+   "baseline_green_on_starter": true
+  },
+  {
+   "id": "P01",
+   "method": "test_P01_commission_list_query_count_and_latency",
+   "group": "G8",
+   "points": 3,
+   "baseline_green_on_starter": false
+  },
+  {
+   "id": "P02",
+   "method": "test_P02_commission_query_count_independent_of_page_size",
+   "group": "G8",
+   "points": 3,
+   "baseline_green_on_starter": false
+  },
+  {
+   "id": "P03",
+   "method": "test_P03_detail_query_count",
+   "group": "G8",
+   "points": 3,
+   "baseline_green_on_starter": false
+  },
+  {
+   "id": "P04",
+   "method": "test_P04_summary_query_count",
+   "group": "G8",
+   "points": 3,
+   "baseline_green_on_starter": false
+  },
+  {
+   "id": "P05",
+   "method": "test_P05_leader_list_query_count",
+   "group": "G8",
+   "points": 3,
+   "baseline_green_on_starter": false
+  },
+  {
+   "id": "P06",
+   "method": "test_P06_commission_deep_page",
+   "group": "G8",
+   "points": 3,
+   "baseline_green_on_starter": false
+  },
+  {
+   "id": "P07",
+   "method": "test_P07_aggregation_pushed_down_under_scale",
+   "group": "G8",
+   "points": 3,
+   "baseline_green_on_starter": false
+  }
+ ]
+}

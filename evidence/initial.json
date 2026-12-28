@@ -1,0 +1,17 @@
+{
+  "label": "target=starter",
+  "total": 30,
+  "passed": 23,
+  "failed": 7,
+  "failed_ids": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07"
+  ],
+  "verdict": "FAIL",
+  "timing_seconds": 0
+}

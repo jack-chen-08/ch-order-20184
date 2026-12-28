@@ -1,0 +1,97 @@
+{
+ "order": "20184",
+ "passed": 18,
+ "total": 18,
+ "results": [
+  {
+   "name": "P1_four_parts",
+   "ok": true,
+   "note": "齐"
+  },
+  {
+   "name": "P2_requirement_docs",
+   "ok": true,
+   "note": "['AC原文.md', '需求原文.md', '题目详情.json']"
+  },
+  {
+   "name": "P3_contract_identical",
+   "ok": true,
+   "note": "sha=7cc0cf31b117"
+  },
+  {
+   "name": "P4_baseline_hashes",
+   "ok": true,
+   "note": "2 项"
+  },
+  {
+   "name": "P5_deps_minimal",
+   "ok": true,
+   "note": "['Django==6.1.4', 'psycopg==3.3.9']"
+  },
+  {
+   "name": "P6_rubric_closure",
+   "ok": true,
+   "note": "缺 无"
+  },
+  {
+   "name": "P7_rubric_rendered",
+   "ok": true,
+   "note": "RUBRIC: OK"
+  },
+  {
+   "name": "P8_license",
+   "ok": true,
+   "note": "['LICENSE', 'licenses', 'verify_log.txt', '授权说明.md'] + licenses/3"
+  },
+  {
+   "name": "P9_docs",
+   "ok": true,
+   "note": "缺 无"
+  },
+  {
+   "name": "P10_reference_green",
+   "ok": true,
+   "note": "n=30 passed=30"
+  },
+  {
+   "name": "P11_starter_perf_only",
+   "ok": true,
+   "note": "failed=['P01', 'P02', 'P03', 'P04', 'P05', 'P06', 'P07']"
+  },
+  {
+   "name": "P12_alt_green",
+   "ok": true,
+   "note": "passed=30"
+  },
+  {
+   "name": "P13_mutants_caught",
+   "ok": true,
+   "note": "caught=9/9 bad=无"
+  },
+  {
+   "name": "P14_no_todo",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "P15_no_other_orders",
+   "ok": true,
+   "note": "命中 无"
+  },
+  {
+   "name": "P16_no_junk",
+   "ok": true,
+   "note": "命中 0 项"
+  },
+  {
+   "name": "P17_evidence_complete",
+   "ok": true,
+   "note": "缺 无"
+  },
+  {
+   "name": "P18_evidence_result_line",
+   "ok": true,
+   "note": "['FAIL', 'PASS']"
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+SUMMARY target=_empty_submission (缺 manage.py，空提交) total=30 passed=0 failed=30
+RESULT: FAIL 0/30
